@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website of Likhon Ahmed Bir.">
+  <title>Likhon Ahmed Bir | Personal Website</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #121212;
+      --gold: #d6ad55;
+      --gold-light: #f3d58c;
+      --text: #f5f1e8;
+      --muted: #aaa39a;
+      --line: rgba(214,173,85,.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at 80% 5%, #29200e 0, transparent 28%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8,8,8,.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 70px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .logo { color: var(--gold-light); font-weight: 800; letter-spacing: 1px; }
+    .navlinks { display: flex; gap: 22px; flex-wrap: wrap; }
+    .navlinks a { color: var(--muted); font-size: .92rem; transition: .2s; }
+    .navlinks a:hover { color: var(--gold-light); }
+    .hero { min-height: 82vh; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; padding: 70px 0; }
+    .eyebrow { color: var(--gold); letter-spacing: 4px; text-transform: uppercase; font-size: .78rem; font-weight: bold; }
+    h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 1.05; margin: 18px 0; }
+    h1 span, h2 span { color: var(--gold-light); }
+    .hero p { max-width: 570px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--gold); font-weight: bold; transition: .25s; }
+    .btn.primary { background: var(--gold); color: #100d07; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(214,173,85,.2); }
+    .photo-card {
+      width: min(330px, 100%); aspect-ratio: 4/5; margin: auto;
+      border: 1px solid var(--gold); border-radius: 28px; padding: 12px;
+      background: linear-gradient(145deg, rgba(214,173,85,.2), #15120c);
+      box-shadow: 0 20px 70px rgba(0,0,0,.5);
+    }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 19px; display: block; }
+    .photo-placeholder {
+      width: 100%; height: 100%; min-height: 350px; border-radius: 19px;
+      display: grid; place-items: center; text-align: center; padding: 25px;
+      color: var(--gold-light); border: 1px dashed var(--gold);
+      background: repeating-linear-gradient(135deg, #17140e, #17140e 12px, #1c1912 12px, #1c1912 24px);
+    }
+    section { padding: 75px 0; }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; }
+    .section-intro { color: var(--muted); margin-bottom: 30px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { background: linear-gradient(145deg, #171717, #101010); border: 1px solid var(--line); border-radius: 18px; padding: 25px; }
+    .card h3 { color: var(--gold-light); margin-bottom: 10px; }
+    .card p { color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 320px; }
+    th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { width: 38%; color: var(--gold-light); background: #17140e; }
+    td { color: var(--muted); }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+    .hobby { display: flex; align-items: center; gap: 22px; }
+    .bike-icon { font-size: 2.7rem; background: #211b0e; border: 1px solid var(--line); border-radius: 16px; padding: 15px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; color: var(--muted); }
+    footer strong { color: var(--gold-light); }
+    .gold-line { width: 70px; height: 3px; background: var(--gold); margin: 18px 0 25px; border-radius: 5px; }
+    @media (max-width: 720px) {
+      nav { padding: 15px 0; align-items: flex-start; flex-direction: column; }
+      .navlinks { gap: 13px; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 55px 0; gap: 35px; }
+      .hero p { margin: auto; }
+      .actions { justify-content: center; }
+      .gold-line { margin: 18px auto 25px; }
+      .grid { grid-template-columns: 1fr; }
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="logo" href="#home">LAB.</a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#hobbies">Hobbies</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" id="home">
+        <div>
+          <div class="eyebrow">Welcome to my website</div>
+          <h1>I'm <span>Likhon<br>Ahmed Bir</span></h1>
+          <div class="gold-line"></div>
+          <p>College student • Commerce • Bike enthusiast</p>
+          <div class="actions">
+            <a class="btn primary" href="#about">Explore About Me</a>
+            <a class="btn" href="#education">My Education</a>
+          </div>
+        </div>
+        <div class="photo-card">
+          <!-- Replace the image URL below with your own photo link. -->
+          <img src="https://placehold.co/600x750/17140e/d6ad55?text=Add+Your+Photo+Here"
+               alt="Photo of Likhon Ahmed Bir">
+        </div>
+      </section>
+
+      <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="gold-line"></div>
+        <p class="section-intro">A little introduction about me.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Who I Am</h3>
+            <p>My name is Likhon Ahmed Bir. I am a college student from the Commerce group. This website is my personal space to share a little about myself, my education and my interests.</p>
+          </article>
+          <article class="card">
+            <h3>My Interest</h3>
+            <p>I enjoy bikes and the excitement, design and freedom associated with them. I also like learning new things and building my skills.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2 class="section-title">My <span>Education</span></h2>
+        <div class="gold-line"></div>
+        <p class="section-intro">My current academic information.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Education level</th><td>College – 1st Year</td></tr>
+            <tr><th>Study group</th><td>Commerce</td></tr>
+            <tr><th>HSC examination year</th><td>2028</td></tr>
+            <tr><th>College</th><td>RCPSC</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="hobbies">
+        <h2 class="section-title">My <span>Hobbies</span></h2>
+        <div class="gold-line"></div>
+        <div class="card hobby">
+          <div class="bike-icon" aria-hidden="true">🏍️</div>
+          <div>
+            <h3>Bike Enthusiast</h3>
+            <p>Bikes are one of my favourite interests. I enjoy motorcycle styles, designs and learning about them.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">Made with <strong>♥</strong> by Likhon Ahmed Bir · Personal Website</div>
+  </footer>
+</body>
+</html>
